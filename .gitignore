@@ -1,0 +1,14 @@
+# --- Maintainer notes: local only, never committed -------------------------------
+maintainer/
+
+# --- Build output -----------------------------------------------------------------
+target/
+dist/
+node_modules/
+apps/desktop/src-tauri/gen/
+
+# --- Editors / OS -----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

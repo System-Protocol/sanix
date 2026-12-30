@@ -1,0 +1,2 @@
+# Formatting rules for `cargo fmt`. A wider line limit keeps long SQL / UI strings readable.
+max_width = 140

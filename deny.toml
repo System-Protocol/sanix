@@ -1,0 +1,19 @@
+# cargo-deny configuration: supply-chain checks run by the CI.
+#   - advisories: known security problems in dependencies
+#   - bans:       duplicate or forbidden crates
+#   - sources:    dependencies may only come from crates.io
+
+[advisories]
+version = 2
+yanked = "warn"
+# Only fail on unmaintained crates that this project depends on directly.
+unmaintained = "workspace"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

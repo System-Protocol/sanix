@@ -1,0 +1,4 @@
+# Use the stable Rust compiler, with the formatter and the linter installed.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

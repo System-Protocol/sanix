@@ -1,0 +1,20 @@
+# Cargo workspace: one repository, several Rust packages ("crates") built together.
+# Splitting the code into crates keeps responsibilities separate and compile times short.
+[workspace]
+resolver = "2" # Use the modern dependency resolver.
+members = [
+    "crates/core",        # Shared data model (no OS-specific code).
+    "crates/collector",   # Reads CPU / RAM / disks / network / sensors.
+    "crates/diagnostics", # Turns measurements into alerts and a health score.
+    "crates/storage",     # SQLite history with down-sampling.
+    "apps/desktop/src-tauri", # The desktop application shell (Tauri).
+]
+
+# Settings applied when building in release mode (installers).
+[profile.release]
+lto = true           # Link-time optimisation: smaller and faster binary.
+codegen-units = 1    # Slower build, better optimisation.
+opt-level = 3        # Maximum optimisation level.
+strip = true         # Remove debug symbols to shrink the executable.
+# NOTE: `panic = "unwind"` (the default) is kept on purpose. The collector relies on
+# `catch_unwind` so that a failing sensor can never crash the whole application.
