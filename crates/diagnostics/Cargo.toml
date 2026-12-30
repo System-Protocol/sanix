@@ -1,0 +1,12 @@
+[package]
+name = "sanix-diagnostics"
+version = "1.0.0"
+edition = "2021"
+description = "Health rules, alerts and score for SANIX"
+license = "MIT"
+
+[dependencies]
+sanix-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+# Thresholds can be loaded from a TOML configuration file.
+toml = "0.8"

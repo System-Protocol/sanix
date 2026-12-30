@@ -1,0 +1,10 @@
+[package]
+name = "sanix-core"
+version = "1.0.0"
+edition = "2021"
+description = "Shared data model of SANIX"
+license = "MIT"
+
+[dependencies]
+# serde turns Rust structs into JSON (and back). The UI receives data as JSON.
+serde = { version = "1", features = ["derive"] }
