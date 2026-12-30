@@ -1,0 +1,21 @@
+[package]
+name = "sanix-desktop"
+version = "1.0.0"
+edition = "2021"
+description = "SANIX: real-time health and diagnostics for your computer"
+license = "MIT"
+repository = "https://github.com/System-Protocol/sanix"
+
+[build-dependencies]
+# Generates the code that bundles the user interface into the executable.
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"       # "Save as" dialog used by the report export.
+tauri-plugin-notification = "2" # Operating-system notifications.
+serde = { version = "1", features = ["derive"] }
+sanix-core = { path = "../../../crates/core" }
+sanix-collector = { path = "../../../crates/collector" }
+sanix-diagnostics = { path = "../../../crates/diagnostics" }
+sanix-storage = { path = "../../../crates/storage" }
